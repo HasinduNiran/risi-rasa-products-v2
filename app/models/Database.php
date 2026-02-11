@@ -25,6 +25,11 @@ class Database {
     }
 }
 
-$db_conn = (new Database('localhost', 'root', '', 'nexaraso_risi_rasa'))->connect();
+$host = getenv('DB_HOST') ?: 'localhost:3309';
+$user = getenv('DB_USER') ?: 'root';
+$pass = getenv('DB_PASSWORD') ?: '';
+$dbname = getenv('DB_NAME') ?: 'nexaraso_risi_rasa';
+
+$db_conn = (new Database($host, $user, $pass, $dbname))->connect();
 
 ?>

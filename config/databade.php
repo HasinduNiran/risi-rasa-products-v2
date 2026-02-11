@@ -1,13 +1,13 @@
 <?php
-$serverName="localhost";
-$dbUsername="root";
-$dbPassword="";
-$dbName="nexaraso_risi_rasa";
+$serverName = getenv('DB_HOST') ?: "localhost:3309";
+$dbUsername = getenv('DB_USER') ?: "root";
+$dbPassword = getenv('DB_PASSWORD') ?: "";
+$dbName = getenv('DB_NAME') ?: "nexaraso_risi_rasa";
 
-$conn=mysqli_connect($serverName,$dbUsername,$dbPassword,$dbName);
+$conn = mysqli_connect($serverName, $dbUsername, $dbPassword, $dbName);
 
-if(!$conn){
-    die("connection faild :".mysqli_connect_error());
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
 }
 //t
 
